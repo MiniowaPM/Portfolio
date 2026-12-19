@@ -155,6 +155,24 @@ const COLOR_PAIRS: Record<
     tagBg: 'rgba(255, 255, 255, 0.15)',
     tagText: '#FFFFFF',
   },
+  'kaucjusz-go': {
+    bg: '#14532D',
+    title: '#B9EACB',
+    body: '#F0FDF4',
+    pillBg: '#B9EACB',
+    pillText: '#14532D',
+    tagBg: 'rgba(255, 255, 255, 0.15)',
+    tagText: '#FFFFFF',
+  },
+  'boids-gpu': {
+    bg: '#0F172A',
+    title: '#38BDF8',
+    body: '#E0F2FE',
+    pillBg: '#38BDF8',
+    pillText: '#0F172A',
+    tagBg: 'rgba(255, 255, 255, 0.15)',
+    tagText: '#FFFFFF',
+  },
 };
 
 const parseYouTubeVideo = (url: string) => {
@@ -182,6 +200,7 @@ const resolveHighResImage = (src: string, slug: string): string => {
 
 const isPhoneScreenImage = (src: string, slug: string): boolean => {
   if (slug === 'plan-pm' || slug === 'latwa-ustawa') return true;
+  if (slug === 'kaucjusz-go') return src.includes('/mobile-');
   if (slug === 'navigator-pm') {
     const match = src.match(/\/(\d+)\.png$/);
     if (match) {
@@ -700,83 +719,132 @@ export const ProjectDetailPage: React.FC = () => {
   };
 
   // Master Media Showcase Dispatcher
-  const renderMediaShowcase = () => {
-    if (allGalleryImages.length === 0) return null;
-
-    // 1. Mixed Desktop + Mobile Project (NavigatorPM)
-    if (phoneImages.length > 0 && landscapeImages.length > 0) {
-      return (
-        <div className="space-y-5">
-          {/* Segmented Platform Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="inline-flex rounded-full bg-[#FFFFFF] p-1.5 shadow-sm border border-black/[0.06]">
-              <button
-                type="button"
-                onClick={() => {
-                  setNavigatorViewMode('mobile');
-                  setSelectedImageIndex(0);
-                }}
-                className={`cursor-pointer rounded-full px-5 py-2 font-sans text-[13.5px] font-extrabold transition-all ${
-                  navigatorViewMode === 'mobile'
-                    ? 'shadow-sm'
-                    : 'text-[#687082] hover:text-[#1E2330]'
-                }`}
-                style={
-                  navigatorViewMode === 'mobile'
-                    ? { backgroundColor: colors.bg, color: colors.title }
-                    : undefined
-                }
-              >
-                {locale === 'en'
-                  ? `Mobile Navigation (${phoneImages.length})`
-                  : `Nawigacja Mobilna (${phoneImages.length})`}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setNavigatorViewMode('desktop');
-                  setSelectedImageIndex(0);
-                }}
-                className={`cursor-pointer rounded-full px-5 py-2 font-sans text-[13.5px] font-extrabold transition-all ${
-                  navigatorViewMode === 'desktop'
-                    ? 'shadow-sm'
-                    : 'text-[#687082] hover:text-[#1E2330]'
-                }`}
-                style={
-                  navigatorViewMode === 'desktop'
-                    ? { backgroundColor: colors.bg, color: colors.title }
-                    : undefined
-                }
-              >
-                {locale === 'en'
-                  ? `Web & System Architecture (${landscapeImages.length})`
-                  : `Widok Web i Architektura (${landscapeImages.length})`}
-              </button>
+  const renderVideoShowcase = () => {
+    if (!project.videoSrc) return null;
+    return (
+      <div className="overflow-hidden rounded-[28px] bg-[#12151E] shadow-[0_24px_60px_-20px_rgba(30,35,48,0.28)] border border-black/[0.08]">
+        <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-[#1B1F2B] px-5 py-3">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
             </div>
+            <span className="font-sans text-[12px] font-bold text-white/75">
+              {project.title} — {locale === 'en' ? 'Real-Time Recording' : 'Nagranie z symulacji'}
+            </span>
           </div>
-
-          {navigatorViewMode === 'mobile'
-            ? renderMultiPhoneTrio(phoneImages)
-            : renderLandscapeShowcase(landscapeImages)}
+          <span
+            className="rounded-full px-3 py-0.5 font-sans text-[11px] font-black uppercase tracking-wider"
+            style={{ backgroundColor: colors.title, color: colors.bg }}
+          >
+            Video Demo
+          </span>
         </div>
-      );
-    }
+        <div className="flex w-full items-center justify-center bg-[#0B0F19]">
+          <video
+            src={project.videoSrc}
+            controls
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="block max-h-[680px] w-full object-contain"
+          />
+        </div>
+      </div>
+    );
+  };
 
-    // 2. Pure Phone App Projects
-    if (phoneImages.length > 0) {
-      if (phoneImages.length <= 2) {
-        return renderDualVerticalStage(phoneImages, true);
+  const renderMediaShowcase = () => {
+    if (allGalleryImages.length === 0) return renderVideoShowcase();
+
+    const imageShowcase = (() => {
+      // 1. Mixed Desktop + Mobile Project (NavigatorPM)
+      if (phoneImages.length > 0 && landscapeImages.length > 0) {
+        return (
+          <div className="space-y-5">
+            {/* Segmented Platform Switcher */}
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="inline-flex rounded-full bg-[#FFFFFF] p-1.5 shadow-sm border border-black/[0.06]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNavigatorViewMode('mobile');
+                    setSelectedImageIndex(0);
+                  }}
+                  className={`cursor-pointer rounded-full px-5 py-2 font-sans text-[13.5px] font-extrabold transition-all ${
+                    navigatorViewMode === 'mobile'
+                      ? 'shadow-sm'
+                      : 'text-[#687082] hover:text-[#1E2330]'
+                  }`}
+                  style={
+                    navigatorViewMode === 'mobile'
+                      ? { backgroundColor: colors.bg, color: colors.title }
+                      : undefined
+                  }
+                >
+                  {locale === 'en'
+                    ? `${project.slug === 'kaucjusz-go' ? 'Mobile App UI' : 'Mobile Navigation'} (${phoneImages.length})`
+                    : `${project.slug === 'kaucjusz-go' ? 'Interfejs Mobilny' : 'Nawigacja Mobilna'} (${phoneImages.length})`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNavigatorViewMode('desktop');
+                    setSelectedImageIndex(0);
+                  }}
+                  className={`cursor-pointer rounded-full px-5 py-2 font-sans text-[13.5px] font-extrabold transition-all ${
+                    navigatorViewMode === 'desktop'
+                      ? 'shadow-sm'
+                      : 'text-[#687082] hover:text-[#1E2330]'
+                  }`}
+                  style={
+                    navigatorViewMode === 'desktop'
+                      ? { backgroundColor: colors.bg, color: colors.title }
+                      : undefined
+                  }
+                >
+                  {locale === 'en'
+                    ? `${project.slug === 'kaucjusz-go' ? 'ERD & Overview' : 'Web & System Architecture'} (${landscapeImages.length})`
+                    : `${project.slug === 'kaucjusz-go' ? 'Schemat ERD i Przegląd' : 'Widok Web i Architektura'} (${landscapeImages.length})`}
+                </button>
+              </div>
+            </div>
+
+            {navigatorViewMode === 'mobile'
+              ? renderMultiPhoneTrio(phoneImages)
+              : renderLandscapeShowcase(landscapeImages)}
+          </div>
+        );
       }
-      return renderMultiPhoneTrio(phoneImages);
-    }
 
-    // 3. Pure Vertical Card Projects (e.g. E.D.E.K. ChatBot)
-    if (verticalImages.length > 0 && landscapeImages.length === 0) {
-      return renderDualVerticalStage(verticalImages, false);
-    }
+      // 2. Pure Phone App Projects
+      if (phoneImages.length > 0) {
+        if (phoneImages.length <= 2) {
+          return renderDualVerticalStage(phoneImages, true);
+        }
+        return renderMultiPhoneTrio(phoneImages);
+      }
 
-    // 4. Landscape Desktop / Web / 3D Projects (including World of Drones with hardware trio)
-    return renderLandscapeShowcase(landscapeImages);
+      // 3. Pure Vertical Card Projects (e.g. E.D.E.K. ChatBot)
+      if (verticalImages.length > 0 && landscapeImages.length === 0) {
+        return renderDualVerticalStage(verticalImages, false);
+      }
+
+      // 4. Landscape Desktop / Web / 3D Projects (including World of Drones with hardware trio)
+      return renderLandscapeShowcase(landscapeImages);
+    })();
+
+    if (!project.videoSrc) return imageShowcase;
+
+    return (
+      <div className="space-y-8">
+        {renderVideoShowcase()}
+        {imageShowcase}
+      </div>
+    );
   };
 
   const activeLightboxImages =

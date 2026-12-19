@@ -1206,9 +1206,197 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       relatedTeamPhotos: [],
     },
   },
+  {
+    slug: 'kaucjusz-go',
+    title: 'Kaucjusz Go',
+    shortDescription: {
+      en: 'Gamified mobile platform supporting Poland’s bottle deposit system with a PostGIS map of deposit machines, receipt scanning, leaderboards, and an offline-first virtual pet.',
+      pl: 'Zgamifikowana aplikacja mobilna wspierająca system kaucyjny z mapą kaucjomatów (PostGIS), skanowaniem paragonów, rankingami i wirtualnym petem działającym także offline.',
+    },
+    techStack: ['Flutter', 'Dart', 'Java 21', 'Spring Boot 4', 'PostgreSQL', 'PostGIS', 'Firebase Auth', 'Docker'],
+    status: 'In Progress',
+    team: 'Team',
+    backdropAccent: '#14532D',
+    links: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/Schoji/kaucjusz-go',
+        primary: true,
+      },
+    ],
+    images: [
+      '/images/KaucjuszGo/mobile-1-map.png',
+      '/images/KaucjuszGo/mobile-2-machine.png',
+      '/images/KaucjuszGo/mobile-3-pet.png',
+      '/images/KaucjuszGo/mobile-4-ranking.png',
+      '/images/KaucjuszGo/mobile-5-receipt.png',
+      '/images/KaucjuszGo/erd.png',
+      '/images/KaucjuszGo/overview.png',
+    ],
+    caseStudy: {
+      lead: {
+        en: 'Semester team project encouraging participation in Poland’s bottle deposit return system by combining a PostGIS-powered map of deposit machines, receipt scanning, leaderboards, and an offline-first virtual pet companion.',
+        pl: 'Zespołowy projekt semestralny wspierający korzystanie z systemu kaucyjnego poprzez połączenie mapy kaucjomatów opartej na PostGIS, skanowania paragonów, rankingów użytkowników oraz wirtualnego peta działającego w trybie offline-first.',
+      },
+      architecture: {
+        en: [
+          'Flutter cross-platform client: Modular Dart mobile app integrating flutter_map, geolocator, camera capture, shake interactions, Firebase Auth (Google & Facebook), and animated pet sprites across baby, junior, and adult evolution stages.',
+          'Spring Boot 4 & Java 21 REST API: Layered domain architecture separating machines, receipts, pet progression, points ledger, rankings, and user synchronization, documented automatically via OpenAPI / Swagger UI.',
+          'PostGIS geospatial search & data import: Stores vending machine coordinates as geography(Point, 4326) with radius filtering, distance sorting, status/rating filters, review upserts, and idempotent MD5-deduplicated imports from mapakaucji.pl.',
+          'Offline-first virtual pet sync engine: Shares identical deterministic decay and RNG logic (seeded by server-issued rngSeed) between Dart and Java; offline actions are queued FIFO and replayed idempotently in batches up to 50 operations using UUID v4 operationId values.',
+          'Receipt verification & containerized stack: Backend handles receipt uploads, ZXing barcode/QR processing, deduplication migrations managed with Flyway, and persistent Docker Compose deployment alongside PostgreSQL/PostGIS.',
+        ],
+        pl: [
+          'Wieloplatformowy klient Flutter: Modularna aplikacja mobilna w Dart łącząca mapy (flutter_map), geolokalizację, aparat do paragonów, detekcję potrząsania (shake), logowanie Firebase Auth (Google, Facebook) oraz etapy ewolucji peta (baby, junior, adult).',
+          'REST API w Java 21 i Spring Boot 4: Warstwowa architektura domenowa oddzielająca kaucjomaty, paragony, peta, transakcje punktowe, rankingi i synchronizację kont, z automatyczną dokumentacją OpenAPI / Swagger UI.',
+          'Wyszukiwanie przestrzenne PostGIS i import danych: Przechowywanie lokalizacji maszyn jako geography(Point, 4326) z filtrowaniem po promieniu, sortowaniem wg odległości, ocenami w trybie upsert oraz idempotentnym importem z mapakaucji.pl z deduplikacją po MD5.',
+          'Silnik wirtualnego peta offline-first: Identyczna, deterministyczna logika spadku statystyk i RNG (oparta o serwerowy rngSeed) w Dart i Javie; akcje offline trafiają do kolejki FIFO i są idempotentnie odtwarzane paczkami do 50 operacji z kluczami UUID v4.',
+          'Weryfikacja paragonów i konteneryzacja: Obsługa wgrywania paragonów, dekodowania kodów ZXing, migracji schematu Flyway oraz wdrożenia całego stosu (API + PostGIS + wolumeny) za pomocą Docker Compose.',
+        ],
+      },
+      challenges: {
+        en: [
+          'Cross-language determinism for offline sync: Keeping hunger/mood decay ticks, XP progression, and pseudo-random variance bit-consistent between the Flutter client and Java backend without letting offline clients spoof points or rewards.',
+          'Idempotent state reconciliation: Handling retries, clock drift, sequence mismatches, and batched FIFO replays safely on PostgreSQL while preserving the server as the single source of truth.',
+          'Accurate geospatial discovery & deduplication: Computing real-world distances on WGS-84 coordinates via PostGIS and keeping recurring external imports from duplicating machines or losing user reviews.',
+        ],
+        pl: [
+          'Determinizm między Dart i Javą w trybie offline: Utrzymanie spójnej logiki spadku głodu/humoru, naliczania XP i losowości między klientem mobilnym a backendem bez otwierania furtki do manipulowania punktami.',
+          'Idempotentna synchronizacja stanu: Bezpieczna obsługa powtórzeń żądań, rozjazdów zegara urządzenia, konfliktów sekwencji i wsadowego odtwarzania kolejki FIFO, przy zachowaniu serwera jako jedynego źródła prawdy.',
+          'Geolokalizacja i deduplikacja importów: Precyzyjne liczenie odległości w układzie WGS-84 w PostGIS oraz projektowanie powtarzalnych importów danych zewnętrznych tak, aby nie duplikować maszyn ani nie tracić opinii użytkowników.',
+        ],
+      },
+      results: {
+        en: [
+          'Delivered a full-stack mobile architecture unifying geospatial search, gamification, receipt processing, rankings, and offline-capable synchronization across Android, iOS, and Dockerized backend services.',
+          'Built hands-on experience designing strict API contracts, Flyway database migrations, PostGIS spatial queries, and deterministic client-server sync protocols in a 4-person team.',
+        ],
+        pl: [
+          'Powstała kompletna architektura full-stack łącząca mapę przestrzenną, grywalizację, przetwarzanie paragonów, rankingi i synchronizację offline między aplikacją mobilną a skonteneryzowanym backendem.',
+          'Praktyczne doświadczenie w projektowaniu kontraktów API, migracji Flyway, zapytań przestrzennych PostGIS i deterministycznej synchronizacji klient-serwer w 4-osobowym zespole.',
+        ],
+      },
+      relatedTeamPhotos: [],
+    },
+  },
+  {
+    slug: 'boids-gpu',
+    title: 'BoidsGPU — Real-Time Flocking Simulation',
+    shortDescription: {
+      en: 'GPU-accelerated Craig Reynolds flocking simulation written in C++17 and OpenGL 4.3, driving 10,000 boids at 165 FPS using compute shaders, ping-pong SSBOs, instanced rendering, and Dear ImGui.',
+      pl: 'Symulacja roju boidów Craiga Reynoldsa akcelerowana na GPU w C++17 i OpenGL 4.3 — 10 000 agentów w 165 FPS dzięki Compute Shaderom, podwójnemu buforowaniu SSBO, instancingowi i Dear ImGui.',
+    },
+    techStack: ['C++17', 'OpenGL 4.3', 'GLSL', 'Compute Shaders', 'Dear ImGui', 'CMake'],
+    status: 'Completed',
+    team: 'Solo',
+    backdropAccent: '#0F172A',
+    links: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/MiniowaPM/Boids',
+        primary: true,
+      },
+    ],
+    images: [
+      '/images/BoidsGPU/2.png',
+      '/images/BoidsGPU/1.png',
+    ],
+    videoSrc: '/images/BoidsGPU/boid.mp4',
+    caseStudy: {
+      lead: {
+        en: 'Solo graphics programming project implementing Craig Reynolds’ flocking algorithm entirely on the GPU in C++17 and OpenGL 4.3 Core Profile. By replacing CPU loops with GLSL compute shaders, ping-pong SSBOs, and instanced rendering, the simulation smoothly animates 10,000 autonomous agents at 165 FPS with real-time Dear ImGui tuning.',
+        pl: 'Samodzielny projekt z grafiki komputerowej implementujący algorytm stadny Craiga Reynoldsa w całości na karcie graficznej w C++17 i OpenGL 4.3 Core Profile. Połączenie Compute Shaderów GLSL, buforów ping-pong SSBO oraz instanced renderingu pozwala płynnie symulować 10 000 agentów przy 165 FPS z podglądem i strojeniem parametrów w Dear ImGui.',
+      },
+      architecture: {
+        en: [
+          'GLSL compute shader simulation kernel: Runs workgroups of 256 threads per dispatch to evaluate Reynolds’ three steering rules (separation, alignment, cohesion) with a forward-facing field-of-view cone check, clamped steering forces, min/max speed bounds, and toroidal screen wrapping.',
+          'Ping-pong SSBO double buffering: Maintains two std430 Shader Storage Buffer Objects (read-only input and write-only output) swapped every frame behind glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT) to avoid data races during parallel neighbor updates.',
+          'Zero-readback instanced rendering: Vertex shader indexes directly into the GPU SSBO via gl_InstanceID, rotates and scales a single triangle mesh along each boid’s velocity vector, and renders the entire swarm in one glDrawArraysInstanced call with 4x MSAA.',
+          'Live Dear ImGui control panel: Exposes runtime sliders for visual/protected ranges, separation/alignment/cohesion weights, speed and steering limits, boid size, and RGB color, paired with Pause, Reset, Default, and FPS telemetry plus keyboard shortcuts (Space, R, Esc).',
+          'Modern CMake build setup: Automates GLFW 3.4, GLM 1.0.1, and Dear ImGui v1.93.0 integration via FetchContent alongside a local OpenGL 4.3 GLAD loader and synchronous debug output callback.',
+        ],
+        pl: [
+          'Kernel symulacji w Compute Shaderze GLSL: Grupy po 256 wątków równolegle wyliczają trzy reguły Reynoldsa (separację, wyrównanie kierunku i spójność) z uwzględnieniem pola widzenia agenta, ograniczeniem siły sterującej, zakresu prędkości i zawijaniem toroidalnym świata.',
+          'Podwójne buforowanie ping-pong SSBO: Dwa bufory std430 (wejściowy readonly i wyjściowy writeonly) zamieniane co klatkę z synchronizacją glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT) eliminują wyścigi danych przy równoległej aktualizacji sąsiadów.',
+          'Instanced rendering bez odczytu na CPU: Vertex shader czyta pozycję i prędkość bezpośrednio z SSBO po gl_InstanceID, skaluje i obraca pojedynczą siatkę trójkąta wzdłuż wektora ruchu i rysuje cały rój jednym wywołaniem glDrawArraysInstanced z 4x MSAA.',
+          'Panel sterowania Dear ImGui na żywo: Suwaki zasięgu widzenia i strefy ochronnej, wag separacji/wyrównania/spójności, prędkości i siły skrętu, rozmiaru i koloru RGB agentów, licznik FPS oraz skróty klawiszowe (Spacja, R, Esc).',
+          'Konfiguracja projektu w CMake: Automatyczne pobieranie zależności (GLFW 3.4, GLM 1.0.1, Dear ImGui v1.93.0) przez FetchContent, lokalny loader GLAD dla OpenGL 4.3 oraz synchroniczny callback diagnostyczny OpenGL.',
+        ],
+      },
+      challenges: {
+        en: [
+          'Preventing GPU read/write race conditions: Updating 10,000 interdependent agents in parallel requires strictly separating input and output state via ping-pong SSBOs and explicit shader storage memory barriers before the draw pass.',
+          'Memory layout alignment (std430): Matching C++ struct definitions, padding rules, and GLSL std430 buffer layouts across CPU uploads and GPU shaders so positions and velocities stay aligned.',
+          'Keeping O(N²) neighbor evaluation interactive: Even on a GPU, checking every pair of 10,000 boids means 100 million interactions per frame — avoiding unnecessary square roots (using squared distances) and minimizing branching kept frame times firmly at 165 FPS.',
+        ],
+        pl: [
+          'Eliminacja wyścigów danych na GPU: Równoległa aktualizacja 10 000 zależnych od siebie agentów wymagała ścisłego rozdzielenia buforów wejścia i wyjścia (ping-pong SSBO) oraz jawnej bariery pamięci przed przejściem do renderowania.',
+          'Zgodność układu pamięci std430: Dopasowanie struktur C++ do reguł wyrównywania GLSL std430 między przesyłaniem danych a odczytem w shaderach tak, aby pozycje i prędkości pozostawały spójne.',
+          'Wydajność zapytań sąsiedztwa O(N²): Nawet na GPU sprawdzenie każdej pary spośród 10 000 boidów to 100 milionów interakcji na klatkę — operowanie na kwadratach odległości i unikanie zbędnych operacji pozwoliło utrzymać płynne 165 FPS.',
+        ],
+      },
+      results: {
+        en: [
+          'Achieved 165 FPS while simulating and rendering 10,000 autonomous boids at 1920 × 1009 resolution entirely on the GPU.',
+          'Gained deep practical command of OpenGL 4.3 compute pipelines, SSBO memory barriers, instanced rendering, real-time tooling with Dear ImGui, and structured technical documentation.',
+        ],
+        pl: [
+          'Osiągnięto 165 FPS przy jednoczesnej symulacji i renderowaniu 10 000 autonomicznych boidów w rozdzielczości 1920 × 1009 w całości na karcie graficznej.',
+          'Praktyczne opanowanie potoków obliczeniowych OpenGL 4.3, barier pamięci SSBO, instancingu, narzędzi deweloperskich w Dear ImGui i systematycznej dokumentacji technicznej.',
+        ],
+      },
+      relatedTeamPhotos: [],
+    },
+  },
 ];
 
 export const GRID_PROJECTS: ArchiveProject[] = [
+  {
+    slug: 'kaucjusz-go',
+    title: 'Kaucjusz Go',
+    description: {
+      en: 'Gamified bottle-deposit mobile app with a PostGIS machine map, receipt scanning, leaderboards, and an offline-first virtual pet synced with Spring Boot.',
+      pl: 'Zgamifikowana aplikacja wspierająca system kaucyjny z mapą kaucjomatów (PostGIS), skanowaniem paragonów, rankingami i wirtualnym petem offline-first.',
+    },
+    techStack: ['Flutter', 'Java 21', 'Spring Boot 4', 'PostGIS', 'Docker'],
+    status: 'In Progress',
+    team: 'Team',
+    links: [
+      {
+        label: 'Case Study',
+        url: '/projects/kaucjusz-go',
+        primary: true,
+      },
+      {
+        label: 'GitHub',
+        url: 'https://github.com/Schoji/kaucjusz-go',
+        primary: false,
+      },
+    ],
+  },
+  {
+    slug: 'boids-gpu',
+    title: 'BoidsGPU — Real-Time Flocking Simulation',
+    description: {
+      en: 'GPU-accelerated flocking simulation of 10,000 boids at 165 FPS using C++17, OpenGL 4.3 compute shaders, ping-pong SSBOs, and Dear ImGui.',
+      pl: 'Symulacja roju 10 000 boidów w 165 FPS oparta na C++17, OpenGL 4.3 Compute Shaderach, buforach ping-pong SSBO i Dear ImGui.',
+    },
+    techStack: ['C++17', 'OpenGL 4.3', 'GLSL', 'Compute Shaders', 'Dear ImGui'],
+    status: 'Completed',
+    team: 'Solo',
+    links: [
+      {
+        label: 'Case Study',
+        url: '/projects/boids-gpu',
+        primary: true,
+      },
+      {
+        label: 'GitHub',
+        url: 'https://github.com/MiniowaPM/Boids',
+        primary: false,
+      },
+    ],
+  },
   {
     slug: 'hubmi',
     title: 'hubmi.pl — Social Innovation Platform',
